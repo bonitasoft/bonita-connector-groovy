@@ -14,8 +14,13 @@
 | 1.x (up to 1.1.4)   | 7.14 to 11.x    | 11 and later | 3.x (`org.codehaus.groovy`)             |
 
 The connector definition (`scripting-groovy-script` 1.0.1) and its inputs/outputs are unchanged. The scripts are
-evaluated with the Groovy of the Bonita runtime: on Bonita 12 they run with Groovy 4, whose changes apply to them
-(for example, `groovy.util.XmlSlurper`/`XmlParser` moved to `groovy.xml`).
+evaluated with the Groovy of the Bonita runtime: on Bonita 12 they run with Groovy 4, whose changes apply to them.
+The most likely to break existing scripts:
+
+- a getter returning a `Boolean` wrapper (`Boolean isActive()`) is no longer seen as a property: `obj.active` throws
+  `MissingPropertyException` with Groovy 4 (it returned the value with Groovy 3). Call `obj.isActive()`, or return a
+  primitive `boolean`, which still works as a property;
+- `groovy.util.XmlSlurper`/`XmlParser` moved to `groovy.xml`.
 
 On a runtime running a security manager (the Bonita 12 Docker image runs ProGrade, `PRO_GRADE=true`), the scripts run
 under the restrictions of the `file:/groovy/shell` code base: no environment variable read, no JVM exit, no process
